@@ -337,7 +337,7 @@ impl TextEncoding for TextEncoding_1_0 {
         LazyRawTextValue_1_0::new(encoded_text_value, input)
     }
 
-    fn value_expr_matcher<'a>() -> impl IonParser<'a, Self::Value<'a>> {
+    fn value_expr_matcher<'a>() -> impl IonParser<'a, <Self as Decoder>::Value<'a>> {
         TextBuffer::match_annotated_value::<Self>
     }
 
